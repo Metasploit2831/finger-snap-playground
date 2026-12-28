@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9fc"><title>Snap — A little less on your mind</title><link rel="stylesheet" href="/style.css"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9fc"><title>Snap — A little less on your mind</title><link rel="stylesheet" href="./style.css"><style>.playground-controls{height:64px;justify-content:flex-end}.workspace,.action{margin-left:0}main{height:calc(100vh - 64px);min-height:580px}.action{margin-top:28px}@media(max-width:760px){main{height:auto;min-height:650px;padding-top:40px}.action{margin-bottom:30px}}</style></head>
 <body>
-<header><a class="brand" href="/" aria-label="Snap home"><span class="brand-symbol">✳</span> snap<span class="brand-dot">.</span></a><div class="header-note">INTERACTION PLAYGROUND</div><button class="sound-toggle" id="sound" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg><span>Sound on</span></button></header>
+<header class="playground-controls"><button class="sound-toggle" id="sound" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg><span>Sound on</span></button></header>
 <main id="scene">
 <div class="workspace" id="workspace"><div class="guide guide-top"></div><div class="guide guide-bottom"></div><div class="guide guide-left"></div><div class="guide guide-right"></div><span class="cross tl">+</span><span class="cross tr">+</span><span class="cross bl">+</span><span class="cross br">+</span>
 <article class="task-card" id="card" aria-label="Daily task list"><div class="card-top"><div><div class="card-eyebrow">YOUR DAILY SPACE</div><h2>My tasks</h2><p id="date"></p></div><div class="count" id="count"></div></div><div class="progress-track" role="progressbar" aria-label="Tasks complete" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><div id="progress"></div></div><div id="tasks"></div><div class="empty-state" id="empty"><span>✧</span><h3>A little lighter.</h3><p>Today is taken care of.</p></div><div class="card-footer"><span class="tiny-star">✧</span><span id="card-note">A little progress is still progress.</span><span id="percent">60%</span></div><canvas id="dust" aria-hidden="true"></canvas></article>
 <div class="hand" id="hand" aria-hidden="true"><canvas class="hand-motion" width="256" height="512"></canvas><div class="snap-marks"><i></i><i></i><i></i></div></div>
 </div>
 <div class="action"><button id="snap" class="snap-button"><span class="button-spark">✧</span><span id="button-label">Snap your list</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button><p id="action-note">One snap. A fresh start.</p></div>
-<div class="bottom-caption"><span>SNAP</span><i></i><span>CLEAR</span><i></i><span>MOVE ON</span></div>
+
 
 </main>
-<footer><span>Finger Snap Playground</span><span class="footer-right">INTERACTION STUDY <span>↗</span></span></footer>
+
 <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
-<script type="module" src="/app.js"></script>
+<script type="module" src="./app.js"></script>
 </body></html>
