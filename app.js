@@ -31,7 +31,7 @@ function updateProgress(complete=false,options={animate:true}){
 }
 $('#tasks').addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b||busy)return;tasks[b.dataset.task][2]=!tasks[b.dataset.task][2];render({animateProgress:true});});
 let audioContext, audioBuffer;
-async function prepareSound(){try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();await audioContext.resume();if(!audioBuffer){const r=await fetch('/public/assets/snap.wav');audioBuffer=await audioContext.decodeAudioData(await r.arrayBuffer());}}catch(e){console.warn('Sound unavailable',e);}}
+async function prepareSound(){try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();await audioContext.resume();if(!audioBuffer){const r=await fetch(new URL('./public/assets/snap.wav',import.meta.url));audioBuffer=await audioContext.decodeAudioData(await r.arrayBuffer());}}catch(e){console.warn('Sound unavailable',e);}}
 function playSound(){if(muted||!audioBuffer)return;const source=audioContext.createBufferSource();source.buffer=audioBuffer;const gain=audioContext.createGain();gain.gain.value=.6;source.connect(gain).connect(audioContext.destination);source.start();}
 $('#sound').onclick=()=>{muted=!muted;$('#sound').setAttribute('aria-pressed',muted);$('#sound').setAttribute('aria-label',muted?'Enable sound':'Mute sound');$('#sound span').textContent=muted?'Sound off':'Sound on';};
 const canvas=$('#dust'), ctx=canvas.getContext('2d');
@@ -56,7 +56,7 @@ function drawDust(now){
  }particleFrame=particles.length?requestAnimationFrame(drawDust):0;
 }
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-const handAtlas=new Image();handAtlas.src='/public/assets/hand-motion.webp';const handReady=handAtlas.decode();
+const handAtlas=new Image();handAtlas.src=new URL('./public/assets/hand-motion.webp',import.meta.url).href;const handReady=handAtlas.decode();
 const handCanvas=$('.hand-motion'),handContext=handCanvas.getContext('2d');
 function drawHand(frame){frame=Math.max(0,Math.min(119,Math.round(frame)));handContext.clearRect(0,0,256,512);handContext.drawImage(handAtlas,(frame%12)*256,Math.floor(frame/12)*512,256,512,0,0,256,512);}
 handReady.then(()=>drawHand(0)).catch(e=>console.warn('Hand motion asset unavailable',e));
