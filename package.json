@@ -1,0 +1,4 @@
+{
+  "name": "finger-snap", "version": "1.0.0", "private": true,
+  "scripts": { "dev": "node server.js", "start": "node server.js", "check": "node --check app.js && node --check card-wave.js && node --check server.js" }
+}
